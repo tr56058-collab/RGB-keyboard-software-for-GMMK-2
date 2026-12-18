@@ -1,18 +1,18 @@
-# Prism changelog
+# SoapKeys changelog
 
 ## Download link maintenance
 
-The current application download is `outputs/Prism.zip`.
+The current application download is in/outputs/SoapKeys.zip.
 
-After each verified Prism application change:
+After each verified SoapKeys application change:
 
-1. Sync `outputs/Prism` with the latest verified executable, UI assets, and required runtime files.
-2. Append a dated entry with `outputs/Prism/Add-PrismChange.ps1` before packaging. Include the behavior, build identity, verification, deployment state, and open work.
-3. From the project root, run `& .\Build-PrismDownload.ps1`. It rebuilds the ZIP at the stable download path above.
-4. Inspect the archive for `Prism/Prism.exe`, `Prism/ui/index.html`, UI assets, runtime DLLs, README, licenses, and changelog. Compare the archived executable, UI, and changelog with the deployed files. Rebuild the ZIP after any later change to a bundled file.
-5. Keep the download filename and path the same. Update the link if the filename or path changes.
+1. Sync outputs/SoapKeys with the latest executable, UI assets, and runtime files.
+2. Append a dated entry with outputs/SoapKeys/Add-SoapKeysChange.ps1 before packaging. Include behavior, build identity, verification, deployment state, and open work.
+3. From the project root, run & .\Build-SoapKeysDownload.ps1 to rebuild the stable ZIP.
+4. Compare the archived executable, UI, and changelog with the deployed files. Rebuild after changes to bundled files.
+5. Keep the download filename and path stable.
 
-
+Historical entries below retain the former Prism product name where relevant.
 ## 2026-12-17 · Deployment baseline
 
 Prism RGB runs as a Windows x64 .NET Framework WinForms/WebView2 app. Its executable is outputs/Prism/Prism.exe. The local web app in outputs/Prism/ui is loaded directly by the executable. The Windows desktop shortcut points to this directory. The native host source is work/studioSrc/Prism.cs. Runtime libraries and their licenses sit beside the executable.
@@ -78,7 +78,7 @@ Removed the bottom-right demo-typing hint for Ripple, Heatmap, Ripple Graff, Pas
 Added a stable downloadable Prism application bundle and repeatable packaging workflow.
 
 - Evidence — Build-PrismDownload.ps1 generated the archive; inspection confirmed Prism/Prism.exe, Prism/ui/index.html and the supporting runtime files are present.
-- Deployment — Created outputs/Prism.zip; packaging did not change the executable or firmware.
+- Deployment — Created in/outputs/Prism.zip; packaging did not change the executable or firmware.
 - Next — For the update procedure, follow Download link maintenance at the top of this changelog.
 
 ## 2026-12-18 03:43:15 UTC · UI
@@ -136,3 +136,19 @@ Removed the visible Controls text from the top right header button. The chosen i
 - Evidence — Inspected the button markup and matched the working and deployed HTML SHA-256 (B21B14909D0EA15A0D5ED04677EB5730F743478D0968B5CC2892A22DE4F85764). Host SHA-256 BC6B9AB55C8F314CCF75482EC07B9937CF9B3C69BDA58E06CCDA3FD5209FBC71. Verification used source and archive inspection.
 - Deployment — Updated work/studioSrc/ui/index.html and outputs/Prism/ui/index.html. The stable desktop app download is in/outputs/Prism.zip.
 - Next — No follow-up for this UI change.
+
+## 2026-12-18 22:17:13 UTC · Application rename
+
+Renamed the desktop application and visible UI branding to SoapKeys. Renamed the host source, executable, icon, desktop shortcut, packaging script and download. The existing settings folder, local WebView origin, USB protocol and firmware identifiers remain in use for compatibility.
+
+- Evidence — The x64 host compiled successfully with SHA-256 B183D2630734AA9BA074C43072E8E368B2E4275E13954C8F54D7A61AFD56D908. Working and deployed UI files were compared by SHA-256. The desktop shortcut target and icon were checked. The GitHub README rename was merged in PR #2.
+- Deployment — The renamed app is in outputs/SoapKeys. The legacy Prism distribution is retained for existing downloads. The new download is in/outputs/SoapKeys.zip.
+- Next — Physical keyboard behavior remains unverified.
+
+## 2026-12-18 22:18:38 UTC · Host branding
+
+Updated the USB connection and firmware update error messages to use SoapKeys.
+
+- Evidence — Recompiled the x64 host. SHA-256 0C06E78474FCAFC39D3A9D2B898BAE62AE5EFA638E17EC35163EFDA6651FF360. Checked the source strings and deployed executable.
+- Deployment — Updated outputs/SoapKeys/SoapKeys.exe and work/studioSrc/SoapKeys.cs.
+- Next — None recorded.

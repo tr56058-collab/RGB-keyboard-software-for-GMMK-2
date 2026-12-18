@@ -1,6 +1,6 @@
 # SoapKeys RGB for GMMK 2 Compact ANSI
 
-Launch SoapKeys.exe from the desktop shortcut. Keep the app folder together. It uses the installed Microsoft Edge WebView2 runtime. No server or administrator access is needed. WebView2 stores your local per-effect settings under %LOCALAPPDATA%\PrismGMMK2.
+Run SoapKeys.exe from the extracted app folder. If you already have a SoapKeys desktop shortcut, you can also use it. Keep the app folder together. It uses the installed Microsoft Edge WebView2 runtime. No server or administrator access is needed. WebView2 stores your local per-effect settings under %LOCALAPPDATA%\PrismGMMK2.
 
 Choose one of 12 SoapKeys effects or 18 CORE effects plus LED Off, then edit speed, brightness and palette. Apply changes live lighting. Save five writes the five numbered slots and activates slot 1. Read keyboard reloads the current settings after an Fn shortcut. Clicking a tile recalls its local settings. Heatmap and Digital Rain have their own colors. Demo typing and pause only affect the simulated view.
 
@@ -14,7 +14,7 @@ Click a slot to preview it. Use Apply for temporary lighting. Undo reverses one 
 
 ## Build
 
-Use the Windows .NET Framework x64 compiler in the folder containing the distributed app DLLs, SoapKeys.cs and SoapKeys.ico.
+The GitHub distribution is prebuilt; it does not include the native host or firmware source. The build instructions below are for a separate source checkout. Use the Windows .NET Framework x64 compiler in the folder containing the distributed app DLLs, SoapKeys.cs and SoapKeys.ico.
 
     C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /platform:x64 /optimize+ /target:winexe /win32icon:SoapKeys.ico /out:SoapKeys.exe /r:Microsoft.Web.WebView2.Core.dll /r:Microsoft.Web.WebView2.WinForms.dll SoapKeys.cs
 
@@ -36,5 +36,4 @@ Glorious Mode • Wave #1 • Wave #2 • Spiraling Wave • Acid Mode • Breat
 ## Latte appearance
 
 SoapKeys uses Catppuccin Latte colors with the Ink layout and pink Brightness and Speed sliders. The adapted components include segmented control selectors. See ui/ink/LICENSE and ui/ink/nunito-OFL.txt. Heatmap uses the Pink swatch as its slot marker only. The lighting algorithm remains unchanged.
-
 
