@@ -1,0 +1,25 @@
+body{color-scheme:light;--surface:#eff1f5;--surface-raised:#e6e9ef;--surface-sunken:#dce0e8;--ink:#4c4f69;--ink-muted:#5c5f77;--border:#bcc0cc;--focus:#1e66f5;--mint:#1e66f5;--red:#d20f39;--on-red:white;--blue:#1e66f5;--on-blue:white;--yellow:#df8e1d;--green:#40a02b;--shadow-color:#4c4f6922;color:var(--ink)}
+header,.dock,.panel,.slot,.tile,dialog{background:#e6e9ef;color:#4c4f69}header{border-bottom:1px solid #ccd0da}
+.tag,.banks button,.slot b,#slotstate,#appearance,#color-choices span,#custom-hex,#custom-color{background:#dce0e8;color:#4c4f69}
+.slot[aria-pressed=true],.tile.active,#color-choices input:checked+span{color:#4c4f69;background:#e2d9f3;border-color:#8839ef}
+.stage{background:radial-gradient(#acb0be70 1px,transparent 1px) 0 0/15px 15px,linear-gradient(120deg,#efdcea,#e6e9ef 40%,#d4e7f3);box-shadow:inset 0 1px 5px #4c4f6922}
+.status,.hint,#slotline strong,.dock small,#reset,footer{color:#5c5f77}
+#appearance{width:140px}#bv{color:#b50c32}.tile.active:after{background:#8839ef;color:white}
+button#help,button#read,button#demo,button#play,button#closeGuide{background:#dce0e8;color:#4c4f69}
+#custom-tools,#custom-tools label,.slot b{color:#5c5f77} #slotstate{background:transparent}
+
+/* Catppuccin Latte Pink for both range controls. */
+#brightness.nds-slider,
+#speed.nds-slider {
+  --c: #ea76cb;
+}
+#bv, #sv { color: var(--ink); }
+
+.stage::before,
+.stage::after {
+  content: none;
+}
+header #help { margin-left: auto; }
+@media (max-width: 1050px) {
+  .rack { display: flex; flex-wrap: nowrap; }
+}

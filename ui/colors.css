@@ -1,0 +1,34 @@
+.panel { grid-template-columns:1fr 1fr 3.4fr; gap:2.5%; align-items:center; padding:16px 20px }
+#palette[hidden] { display:none }
+#color-choices { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px }
+#custom-tools { display:flex; align-items:center; margin-left:auto; gap:6px; color:#c3c9d6; font-size:12px }
+#custom-color,#custom-hex { background:#0e1117; color:white; border:1px solid #424958; border-radius:6px; height:26px }
+#custom-color { padding:2px; width:36px }
+#custom-color::-webkit-color-swatch-wrapper { padding:0 }
+#custom-color::-webkit-color-swatch { border:none; border-radius:3px }
+#custom-hex { font:13px Consolas,monospace; width:78px; cursor:text; text-align:center; text-transform:uppercase }
+#custom-tools input:focus-visible { outline:2px solid var(--mint) }
+#custom-tools input:disabled { opacity:.5; cursor:default }
+.colors .line { flex-wrap:wrap; gap:6px 10px }
+#color-choices label { position:relative; min-width:0; grid-column:auto }
+#color-choices input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0 }
+#color-choices span {
+ display:grid; gap:6px; border-radius:8px; background:#1c2029; color:#c3c9d6;
+ border:1px solid #333944; font-size:12px; text-align:center; padding:6px 5px;
+}
+#color-choices span::before { content:''; height:12px; background:var(--cycle); border-radius:4px }
+#color-choices.single-color span::before { background:var(--first) }
+#color-choices input:enabled:hover + span { border-color:#aab2bd; color:white }
+#color-choices input:checked + span { border-color:var(--mint); color:var(--mint); background:#14332e }
+#color-choices input:focus-visible + span { outline:2px solid white; outline-offset:2px }
+#color-choices input:disabled { cursor:default }
+#color-choices[aria-disabled=true] { opacity:.56; filter:grayscale(.8) }
+@media(max-width:1050px) {
+ .panel { grid-template-columns:1fr 1fr; gap:14px 24px }
+ .colors { grid-column:1/-1 }
+}
+@media(max-width:600px) {
+ #color-choices { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+
+#color-choices span{font-size:11px;padding-inline:1px} @media(max-width:1160px){#color-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}

@@ -1,0 +1,21 @@
+.rack{position:sticky;top:0;background:#0c0e12f7;z-index:10;padding:9px 0;gap:15px;box-shadow:0 8px 12px #0c0e1255}
+.rack .title,.rack .tools{flex-shrink:0}
+#favorites{min-width:0;flex:1}
+#slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.slot{min-width:0;display:block;text-align:left;padding:7px 8px;background:#171b22;border-radius:9px;position:relative;cursor:grab;touch-action:none}
+.slot b{font:11px Consolas,monospace;color:#abb0bf;display:flex;align-items:center;gap:6px}
+.slot b:after{content:'';height:5px;flex:1;border-radius:5px;background:var(--stripe)}
+.slot span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;margin-top:5px}
+.slot[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#14332e}
+.slot.changed b{color:#ffcb77}.slot.changed b:before{content:'•'}
+#slotline{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:11px;color:#b8bfce}
+#slotline button{background:none;border:none;padding:2px;color:var(--mint);font-size:12px}
+#slotline button[hidden]{display:none}
+#slotline strong{margin-right:auto;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+#slotline strong.dirty{color:#ffcb77}
+#slots .target{border-color:#74f6ce;background:#21483f;box-shadow:0 0 0 2px #74f6ce60;transform:translateY(-3px)}
+.dragSource{opacity:.42}.dragChip{position:fixed;z-index:50;pointer-events:none;background:#183630;color:#b0ffe3;box-shadow:0 6px 24px #0009;border:1px solid #74f6ce;padding:9px 13px;border-radius:9px;font-weight:bold}
+.tile,.slot{user-select:none}.tile{touch-action:pan-y;cursor:grab}
+@media(prefers-reduced-motion:no-preference){.slot{transition:transform .14s,background .16s}.slot.settle{animation:settle .21s ease-out}@keyframes settle{from{transform:scale(.93);background:#326151}to{transform:scale(1)}}}
+@media(max-width:1050px){.rack{display:grid;grid-template-columns:1fr auto;gap:8px}.rack .tools{grid-area:1/2}#favorites{grid-column:1/-1;grid-row:2}.rack h1{font-size:21px}}
+@media(max-height:680px){.rack{padding:4px 0}.slot{padding:5px}.rack .tag{display:none}}

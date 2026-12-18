@@ -1,0 +1,27 @@
+/* Slider: a fat rounded range with a big knob that pops while dragging.
+   <input class="nds-slider" type="range" min="0" max="100" value="60" aria-label="Volume" data-nds-slider>
+   console-ui.js keeps the filled part in sync (--fill). Add .nds-slider--blue for a blue fill. */
+.nds-slider {
+  --fill: 50%; --c: var(--red);
+  -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 0;
+  background: transparent; cursor: pointer; border-radius: var(--radius-pill);
+}
+.nds-slider--blue { --c: var(--blue); }
+.nds-slider::-webkit-slider-runnable-track {
+  height: 14px; border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--c) var(--fill), var(--surface-sunken) var(--fill));
+  box-shadow: inset 0 1px 3px var(--shadow-color);
+}
+.nds-slider::-moz-range-track { height: 14px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
+.nds-slider::-moz-range-progress { height: 14px; border-radius: var(--radius-pill); background: var(--c); }
+.nds-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 30px; height: 30px; margin-top: -8px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--c); box-shadow: var(--shadow-1);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.nds-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid var(--c); box-shadow: var(--shadow-1); }
+.nds-slider:hover::-webkit-slider-thumb { transform: scale(1.12); }
+.nds-slider:active::-webkit-slider-thumb { transform: scale(1.28); }
+.nds-slider:focus-visible { animation: none; }
+.nds-slider:focus-visible::-webkit-slider-thumb { animation: nds-pulse var(--dur-pulse) ease-in-out infinite; }
+.nds-slider:focus-visible::-moz-range-thumb { animation: nds-pulse var(--dur-pulse) ease-in-out infinite; }

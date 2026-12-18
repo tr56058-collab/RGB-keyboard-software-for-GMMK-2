@@ -1,0 +1,54 @@
+/* Illustrative glazed-alumina profile: the cap stays mostly ceramic-looking while RGB spreads into a soft, broad glow. */
+#board.material-ceramic .key:before {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--rgb) 30%, #747986 70%),
+    color-mix(in srgb, var(--rgb) 24%, #252832 76%) 56%,
+    color-mix(in srgb, var(--rgb) 20%, #14161d 80%)
+  );
+  border-color: color-mix(in srgb, var(--rgb) 38%, #c9cbd1 62%);
+  box-shadow:
+    0 0 .9cqw .18cqw color-mix(in srgb, var(--rgb) 36%, transparent),
+    0 0 1.75cqw .4cqw color-mix(in srgb, var(--rgb) 19%, transparent),
+    inset 0 0 .72cqw color-mix(in srgb, var(--rgb) 25%, transparent),
+    inset 0 -.09cqw .16cqw color-mix(in srgb, var(--rgb) 43%, #161820 57%);
+}
+
+#board.material-ceramic .cap {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--rgb) 12%, #f3f2ed 88%),
+    color-mix(in srgb, var(--rgb) 16%, #e2e1dc 84%) 58%,
+    color-mix(in srgb, var(--rgb) 20%, #c8cbd1 80%)
+  );
+  border: 1px solid color-mix(in srgb, white 78%, var(--rgb) 22%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 -1px 0 rgb(255 255 255 / 34%),
+    0 .12cqw .2cqw #0007,
+    0 0 .82cqw .18cqw color-mix(in srgb, var(--rgb) 29%, transparent),
+    0 0 1.45cqw .34cqw color-mix(in srgb, var(--rgb) 15%, transparent);
+  color: #28303b;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 92%),
+    0 0 .46cqw color-mix(in srgb, var(--rgb) 34%, transparent);
+}
+
+#board.material-ceramic .down .cap {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--rgb) 16%, #eeeDE7 84%),
+    color-mix(in srgb, var(--rgb) 21%, #d4d4d0 79%) 58%,
+    color-mix(in srgb, var(--rgb) 25%, #b9bdc5 75%)
+  );
+  border-color: color-mix(in srgb, white 68%, var(--rgb) 32%);
+  color: #202833;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 82%),
+    0 0 .5cqw color-mix(in srgb, var(--rgb) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 72%),
+    0 .08cqw .16cqw #0007,
+    0 0 1.02cqw .24cqw color-mix(in srgb, var(--rgb) 35%, transparent),
+    0 0 1.8cqw .42cqw color-mix(in srgb, var(--rgb) 18%, transparent);
+}

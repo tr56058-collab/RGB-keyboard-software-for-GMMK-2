@@ -1,0 +1,47 @@
+/* Clear-PC illustration: bright, translucent polycarbonate. PC keycaps can also be opaque or tinted; this profile models a clear/translucent finish. */
+#board.material-pc .key:before {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--rgb) 70%, white 30%),
+    color-mix(in srgb, var(--rgb) 84%, #07111c 16%)
+  );
+  border-color: color-mix(in srgb, var(--rgb) 72%, #dff5ff);
+  box-shadow:
+    0 0 .58cqw .04cqw var(--rgb),
+    inset 0 0 .42cqw color-mix(in srgb, var(--rgb) 52%, transparent);
+}
+
+#board.material-pc .cap {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 58%) 0%,
+      rgb(222 240 252 / 20%) 38%,
+      rgb(123 169 201 / 14%) 100%
+    ),
+    color-mix(in srgb, var(--rgb) 34%, transparent);
+  border: 1px solid color-mix(in srgb, white 76%, var(--rgb) 24%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    inset 0 -1px 0 rgb(255 255 255 / 24%),
+    0 .12cqw .2cqw #0006,
+    0 0 .32cqw color-mix(in srgb, var(--rgb) 42%, transparent);
+  color: #fff;
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 88%),
+    0 0 .42cqw color-mix(in srgb, var(--rgb) 88%, white 12%);
+}
+
+#board.material-pc .down .cap {
+  background:
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 43%) 0%,
+      rgb(222 240 252 / 16%) 42%,
+      rgb(123 169 201 / 12%) 100%
+    ),
+    color-mix(in srgb, var(--rgb) 42%, transparent);
+  border-color: color-mix(in srgb, white 62%, var(--rgb) 38%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%), 0 0 .42cqw var(--rgb);
+}
