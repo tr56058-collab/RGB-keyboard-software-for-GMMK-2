@@ -32,3 +32,8 @@
 }
 
 #color-choices span{font-size:11px;padding-inline:1px} @media(max-width:1160px){#color-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Prism header mark: light pink, dark pink, light purple. Important overrides the inline defaults. */
+.brand .mark i:nth-child(1) { background:#F2AAC7 !important }
+.brand .mark i:nth-child(2) { background:#D64D88 !important }
+.brand .mark i:nth-child(3) { background:#C6A4F5 !important }
